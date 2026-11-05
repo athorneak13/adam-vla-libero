@@ -1,0 +1,37 @@
+{
+  "condition": "swapped",
+  "instructions": {
+    "0": "put the wine bottle on top of the cabinet",
+    "1": "turn on the stove",
+    "2": "open the middle drawer of the cabinet",
+    "5": "put the cream cheese in the bowl",
+    "6": "push the plate to the front of the stove",
+    "7": "put the bowl on the stove"
+  },
+  "score_goals": {
+    "0": [
+      0,
+      2
+    ],
+    "1": [
+      1,
+      7
+    ],
+    "2": [
+      2,
+      0
+    ],
+    "5": [
+      5,
+      6
+    ],
+    "6": [
+      6,
+      5
+    ],
+    "7": [
+      7,
+      1
+    ]
+  }
+}

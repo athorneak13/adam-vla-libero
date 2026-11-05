@@ -1,0 +1,92 @@
+[
+  {
+    "instruction": "put the cream cheese on the plate",
+    "sim_task": 6,
+    "predicate": [
+      "on",
+      "cream_cheese_1",
+      "plate_1"
+    ],
+    "met_at_start": 0,
+    "n_start_states": 50,
+    "met_after_teleport": true,
+    "object_position_after_settling": [
+      0.041,
+      -0.013,
+      0.92
+    ],
+    "target_position": "plate_1"
+  },
+  {
+    "instruction": "put the cream cheese on the stove",
+    "sim_task": 6,
+    "predicate": [
+      "on",
+      "cream_cheese_1",
+      "flat_stove_1_cook_region"
+    ],
+    "met_at_start": 0,
+    "n_start_states": 50,
+    "met_after_teleport": true,
+    "object_position_after_settling": [
+      -0.256,
+      0.214,
+      0.934
+    ],
+    "target_position": "flat_stove_1_cook_region"
+  },
+  {
+    "instruction": "put the cream cheese on top of the cabinet",
+    "sim_task": 6,
+    "predicate": [
+      "on",
+      "cream_cheese_1",
+      "wooden_cabinet_1_top_side"
+    ],
+    "met_at_start": 0,
+    "n_start_states": 50,
+    "met_after_teleport": true,
+    "object_position_after_settling": [
+      0.02,
+      -0.264,
+      1.137
+    ],
+    "target_position": "wooden_cabinet_1_top_side"
+  },
+  {
+    "instruction": "put the wine bottle on the stove",
+    "sim_task": 2,
+    "predicate": [
+      "on",
+      "wine_bottle_1",
+      "flat_stove_1_cook_region"
+    ],
+    "met_at_start": 0,
+    "n_start_states": 50,
+    "met_after_teleport": true,
+    "object_position_after_settling": [
+      -0.261,
+      0.207,
+      0.927
+    ],
+    "target_position": "flat_stove_1_cook_region"
+  },
+  {
+    "instruction": "put the wine bottle on the plate",
+    "sim_task": 2,
+    "predicate": [
+      "on",
+      "wine_bottle_1",
+      "plate_1"
+    ],
+    "met_at_start": 0,
+    "n_start_states": 50,
+    "met_after_teleport": true,
+    "object_position_after_settling": [
+      0.063,
+      -0.029,
+      0.919
+    ],
+    "target_position": "plate_1"
+  }
+]

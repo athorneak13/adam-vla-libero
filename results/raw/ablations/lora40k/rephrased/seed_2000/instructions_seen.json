@@ -1,0 +1,31 @@
+{
+  "condition": "rephrased",
+  "requested": {
+    "0": "pull out the middle drawer of the cabinet",
+    "1": "set the bowl down on the stove",
+    "2": "place the wine bottle on the top of the cabinet",
+    "5": "slide the plate in front of the stove",
+    "6": "place the cream cheese inside the bowl",
+    "7": "switch the stove on"
+  },
+  "seen": {
+    "0": {
+      "pull out the middle drawer of the cabinet\n": 9
+    },
+    "1": {
+      "set the bowl down on the stove\n": 8
+    },
+    "2": {
+      "place the wine bottle on the top of the cabinet\n": 11
+    },
+    "5": {
+      "slide the plate in front of the stove\n": 10
+    },
+    "6": {
+      "place the cream cheese inside the bowl\n": 8
+    },
+    "7": {
+      "switch the stove on\n": 5
+    }
+  }
+}

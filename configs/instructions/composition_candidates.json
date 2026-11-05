@@ -1,0 +1,7 @@
+{"candidates": [
+ {"instruction": "put the cream cheese on the plate", "sim_task": 6, "goal": {"object": "cream_cheese_1", "target": "plate_1", "lift": 0.03}},
+ {"instruction": "put the cream cheese on the stove", "sim_task": 6, "goal": {"object": "cream_cheese_1", "target": "flat_stove_1_cook_region"}},
+ {"instruction": "put the cream cheese on top of the cabinet", "sim_task": 6, "goal": {"object": "cream_cheese_1", "target": "wooden_cabinet_1_top_side"}},
+ {"instruction": "put the wine bottle on the stove", "sim_task": 2, "goal": {"object": "wine_bottle_1", "target": "flat_stove_1_cook_region", "lift": 0.05}},
+ {"instruction": "put the wine bottle on the plate", "sim_task": 2, "goal": {"object": "wine_bottle_1", "target": "plate_1", "lift": 0.07}}
+]}

@@ -1,0 +1,38 @@
+{
+  "condition": "cheese_on_plate",
+  "instructions": {
+    "6": "put the cream cheese on the plate"
+  },
+  "score_goals": {
+    "6": [
+      6
+    ]
+  },
+  "extra_goals": {
+    "6": {
+      "requested": [
+        [
+          "on",
+          "cream_cheese_1",
+          "plate_1"
+        ]
+      ],
+      "wrong_object_bowl": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ]
+    }
+  },
+  "track_targets": {
+    "6": [
+      "plate_1",
+      "flat_stove_1_cook_region",
+      "wooden_cabinet_1_top_side",
+      "akita_black_bowl_1",
+      "cream_cheese_1"
+    ]
+  }
+}

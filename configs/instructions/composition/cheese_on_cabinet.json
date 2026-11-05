@@ -1,0 +1,38 @@
+{
+  "condition": "cheese_on_cabinet",
+  "instructions": {
+    "6": "put the cream cheese on top of the cabinet"
+  },
+  "score_goals": {
+    "6": [
+      6
+    ]
+  },
+  "extra_goals": {
+    "6": {
+      "requested": [
+        [
+          "on",
+          "cream_cheese_1",
+          "wooden_cabinet_1_top_side"
+        ]
+      ],
+      "wrong_object_bowl": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "wooden_cabinet_1_top_side"
+        ]
+      ]
+    }
+  },
+  "track_targets": {
+    "6": [
+      "plate_1",
+      "flat_stove_1_cook_region",
+      "wooden_cabinet_1_top_side",
+      "akita_black_bowl_1",
+      "cream_cheese_1"
+    ]
+  }
+}

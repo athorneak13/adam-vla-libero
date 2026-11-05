@@ -1,0 +1,5 @@
+{"sim_task": 0, "init_state": 7, "seed": 2007, "steps": 300, "sim_success": false, "first_step_met": {"0": null, "2": 91}, "met_at_end": {"0": false, "2": true}}
+{"sim_task": 0, "init_state": 17, "seed": 2017, "steps": 300, "sim_success": false, "first_step_met": {"0": null, "2": 118}, "met_at_end": {"0": false, "2": true}}
+{"sim_task": 0, "init_state": 27, "seed": 2027, "steps": 300, "sim_success": false, "first_step_met": {"0": null, "2": 92}, "met_at_end": {"0": false, "2": true}}
+{"sim_task": 0, "init_state": 37, "seed": 2037, "steps": 300, "sim_success": false, "first_step_met": {"0": null, "2": 116}, "met_at_end": {"0": false, "2": true}}
+{"sim_task": 0, "init_state": 47, "seed": 2047, "steps": 300, "sim_success": false, "first_step_met": {"0": null, "2": 85}, "met_at_end": {"0": false, "2": true}}

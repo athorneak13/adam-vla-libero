@@ -1,0 +1,15 @@
+{
+  "condition": "passthrough",
+  "requested": {
+    "0": "open the middle drawer of the cabinet",
+    "1": "put the bowl on the stove"
+  },
+  "seen": {
+    "0": {
+      "open the middle drawer of the cabinet\n": 8
+    },
+    "1": {
+      "put the bowl on the stove\n": 7
+    }
+  }
+}

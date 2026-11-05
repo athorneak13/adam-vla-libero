@@ -1,0 +1,38 @@
+skip lora40k-swapped-seed2000
+skip reference-swapped-seed2000
+skip lora40k-swapped-seed3000
+start reference-swapped-seed3000 07:39:15
+start lora40k-swapped-seed4000 07:39:15
+start reference-swapped-seed4000 07:39:15
+end lora40k-swapped-seed4000 exit 0 08:12:17
+start lora40k-newline_only-seed2000 08:12:17
+end reference-swapped-seed3000 exit 0 08:18:42
+start reference-newline_only-seed2000 08:18:42
+end reference-swapped-seed4000 exit 0 08:18:42
+start lora40k-newline_only-seed3000 08:18:42
+end lora40k-newline_only-seed2000 exit 0 08:52:40
+start reference-newline_only-seed3000 08:52:40
+end lora40k-newline_only-seed3000 exit 0 08:58:09
+start lora40k-newline_only-seed4000 08:58:09
+end reference-newline_only-seed2000 exit 0 08:58:48
+start reference-newline_only-seed4000 08:58:48
+end reference-newline_only-seed3000 exit 0 09:29:36
+start lora40k-rephrased-seed2000 09:29:36
+end lora40k-newline_only-seed4000 exit 0 09:30:01
+start reference-rephrased-seed2000 09:30:01
+end reference-newline_only-seed4000 exit 0 09:36:42
+start lora40k-rephrased-seed3000 09:36:42
+end lora40k-rephrased-seed2000 exit 0 10:02:22
+start reference-rephrased-seed3000 10:02:22
+end reference-rephrased-seed2000 exit 0 10:06:54
+start lora40k-rephrased-seed4000 10:06:54
+end lora40k-rephrased-seed3000 exit 0 10:10:48
+start reference-rephrased-seed4000 10:10:48
+end reference-rephrased-seed3000 exit 0 10:35:04
+start lora40k-control-seed2000 10:35:04
+end lora40k-rephrased-seed4000 exit 0 10:37:54
+start reference-control-seed2000 10:37:54
+end reference-rephrased-seed4000 exit 0 10:41:14
+end lora40k-control-seed2000 exit 0 11:00:19
+end reference-control-seed2000 exit 0 11:02:57
+=== all jobs finished ===

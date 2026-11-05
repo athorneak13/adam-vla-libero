@@ -1,0 +1,37 @@
+{
+  "condition": "rephrased",
+  "instructions": {
+    "0": "pull out the middle drawer of the cabinet",
+    "1": "set the bowl down on the stove",
+    "2": "place the wine bottle on the top of the cabinet",
+    "5": "slide the plate in front of the stove",
+    "6": "place the cream cheese inside the bowl",
+    "7": "switch the stove on"
+  },
+  "score_goals": {
+    "0": [
+      0,
+      2
+    ],
+    "1": [
+      1,
+      7
+    ],
+    "2": [
+      2,
+      0
+    ],
+    "5": [
+      5,
+      6
+    ],
+    "6": [
+      6,
+      5
+    ],
+    "7": [
+      7,
+      1
+    ]
+  }
+}

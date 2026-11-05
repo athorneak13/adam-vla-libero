@@ -1,0 +1,31 @@
+{
+  "condition": "swapped",
+  "requested": {
+    "0": "put the wine bottle on top of the cabinet",
+    "1": "turn on the stove",
+    "2": "open the middle drawer of the cabinet",
+    "5": "put the cream cheese in the bowl",
+    "6": "push the plate to the front of the stove",
+    "7": "put the bowl on the stove"
+  },
+  "seen": {
+    "0": {
+      "put the wine bottle on top of the cabinet\n": 10
+    },
+    "1": {
+      "turn on the stove\n": 5
+    },
+    "2": {
+      "open the middle drawer of the cabinet\n": 8
+    },
+    "5": {
+      "put the cream cheese in the bowl\n": 8
+    },
+    "6": {
+      "push the plate to the front of the stove\n": 10
+    },
+    "7": {
+      "put the bowl on the stove\n": 7
+    }
+  }
+}

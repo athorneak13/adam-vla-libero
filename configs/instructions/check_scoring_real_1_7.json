@@ -1,0 +1,1 @@
+{"condition": "check_scoring_real", "instructions": {"1": "put the bowl on the stove", "7": "turn on the stove"}, "score_goals": {"1": [1, 7], "7": [7, 1]}}

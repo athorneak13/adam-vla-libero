@@ -1,0 +1,15 @@
+{
+  "condition": "check_scoring_real",
+  "requested": {
+    "1": "put the bowl on the stove",
+    "7": "turn on the stove"
+  },
+  "seen": {
+    "1": {
+      "put the bowl on the stove\n": 7
+    },
+    "7": {
+      "turn on the stove\n": 5
+    }
+  }
+}

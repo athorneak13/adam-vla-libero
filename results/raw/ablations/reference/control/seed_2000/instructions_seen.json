@@ -1,0 +1,31 @@
+{
+  "condition": "control",
+  "requested": {
+    "0": "open the middle drawer of the cabinet",
+    "1": "put the bowl on the stove",
+    "2": "put the wine bottle on top of the cabinet",
+    "5": "push the plate to the front of the stove",
+    "6": "put the cream cheese in the bowl",
+    "7": "turn on the stove"
+  },
+  "seen": {
+    "0": {
+      "open the middle drawer of the cabinet\n": 8
+    },
+    "1": {
+      "put the bowl on the stove\n": 7
+    },
+    "2": {
+      "put the wine bottle on top of the cabinet\n": 10
+    },
+    "5": {
+      "push the plate to the front of the stove\n": 10
+    },
+    "6": {
+      "put the cream cheese in the bowl\n": 8
+    },
+    "7": {
+      "turn on the stove\n": 5
+    }
+  }
+}
