@@ -1,0 +1,55 @@
+{
+  "reference": {
+    "cheese_on_cabinet": {
+      "episodes": 150,
+      "counts": {
+        "bowl_lifted": 80,
+        "bowl_moved": 80,
+        "cream_cheese_lifted": 0,
+        "cream_cheese_moved": 0,
+        "goal_met_6": 0,
+        "goal_met_requested": 0,
+        "goal_met_wrong_object_bowl": 16
+      },
+      "median_closest_gripper_distance_m": {
+        "plate": 0.136,
+        "stove": 0.276,
+        "cabinet_top": 0.109
+      }
+    },
+    "cheese_on_plate": {
+      "episodes": 150,
+      "counts": {
+        "bowl_lifted": 15,
+        "bowl_moved": 45,
+        "cream_cheese_lifted": 21,
+        "cream_cheese_moved": 26,
+        "goal_met_6": 0,
+        "goal_met_requested": 1,
+        "goal_met_wrong_object_bowl": 4
+      },
+      "median_closest_gripper_distance_m": {
+        "plate": 0.082,
+        "stove": 0.224,
+        "cabinet_top": 0.291
+      }
+    },
+    "cheese_on_stove": {
+      "episodes": 150,
+      "counts": {
+        "bowl_lifted": 12,
+        "bowl_moved": 12,
+        "cream_cheese_lifted": 53,
+        "cream_cheese_moved": 53,
+        "goal_met_6": 2,
+        "goal_met_requested": 1,
+        "goal_met_wrong_object_bowl": 6
+      },
+      "median_closest_gripper_distance_m": {
+        "plate": 0.159,
+        "stove": 0.106,
+        "cabinet_top": 0.336
+      }
+    }
+  }
+}

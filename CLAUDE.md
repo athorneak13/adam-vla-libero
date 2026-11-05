@@ -82,9 +82,17 @@ Re-read at `v0.6.1`: LM truncation, layer alternation, adapters, att-mask values
 - **Tasks: 0, 1, 2, 5, 6, 7** (drawer, bowl on stove, wine bottle, plate, cream cheese, stove knob), chosen Nov 2026 from a 200-episode screening of the reference checkpoint (`/workspace/outputs/eval-screening`, seed 1000, first 20 initial conditions). Criteria: at least 70% success, then variety of object and action. Task 4 (19/20) was dropped for variety. Screening scores are not reportable.
 - **Baseline design:** `src/run_baseline.sh`: 6 tasks × all 50 initial conditions × seeds 2000/3000/4000, `n_action_steps=10`, `batch_size=10`, 256px. Ablations must use the same settings.
 
+- **Own model:** LoRA (PEFT defaults, `r=16`, 742,656 trainable params) on all 10 Goal tasks, 40k steps; step 40000 was pre-specified as final. `n_action_steps=10` is used for every eval.
+- **Pod CPU quota is 27.2 cores** (`/sys/fs/cgroup/cpu/cpu.cfs_quota_us`) although `nproc` says 256. Set `OMP_NUM_THREADS=1` (and the BLAS/tokenizer equivalents) for parallel evals, or jobs get throttled (3 parallel jobs went from 85 to ~37 min).
+
+## Results so far (Nov 5 2026; raw per-episode logs in `results/raw/`, all validated against the simulator)
+- Baselines, 900 episodes each: reference 78.1%, LoRA 40k 50.0%, base before fine-tuning 0%.
+- Ablations via `src/ablations/instruction_override.py` (counts in `results/ablation_goal_counts.json`): swapped instruction → original goal 0/900 on both models, swapped-in goal 48% (LoRA) / 94% (reference), close to each goal's own baseline; newline-only (`""` tokenizes to `"\n"`) → 0/900 and 3/900; rephrased (one mild rewording per task) → 16.6% / 35.1%; control → partner goal never met by accident.
+- Rephrased videos (Adam's read): failures are mostly the right goal executed worse (plate: caught on cabinet; stove: near-misses on the knob). Successful rephrased stove runs take a median of 124 steps vs 71.
+- Composition (reference only, sim task 6, 3 seeds × 50; `results/composition/tracked_summary.json`): "cream cheese" + plate/stove/cabinet top. The gripper gets closest to the named destination in each case. The object chosen depends on the destination: cheese lifted in 0/150 (cabinet), 21/150 (plate), 53/150 (stove), bowl lifted in 80, 15 and 12. Requested goal met 2/450.
+
 ## Open decisions
-- **"LoRA fine-tune" vs default `train_expert_only`**: decide whether LoRA adds anything given the VLM is already frozen.
-- Eval `n_action_steps` value.
+- Whether to add more wordings per rephrased task (separates wording from task effects; needs GPU).
 
 ## How to work with Adam
 - One step at a time; show tensor shapes and small concrete examples when explaining.

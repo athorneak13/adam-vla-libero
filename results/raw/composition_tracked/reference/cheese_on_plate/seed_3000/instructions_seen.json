@@ -1,0 +1,11 @@
+{
+  "condition": "cheese_on_plate",
+  "requested": {
+    "6": "put the cream cheese on the plate"
+  },
+  "seen": {
+    "6": {
+      "put the cream cheese on the plate\n": 8
+    }
+  }
+}
