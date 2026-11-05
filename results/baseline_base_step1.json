@@ -1,0 +1,142 @@
+{
+  "run": "/workspace/outputs/baseline-base-step1",
+  "seconds_per_episode": {
+    "seed_2000": 5.534166278044383,
+    "seed_3000": 5.615680680274964,
+    "seed_4000": 6.731006936232249
+  },
+  "tasks": {
+    "0": {
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success": 0.0,
+      "sd_across_seeds": 0.0,
+      "pooled": [
+        0,
+        150
+      ],
+      "wilson_95": [
+        0.0,
+        0.02497113914571871
+      ],
+      "seed_agreement": 1.0,
+      "agreement_if_independent": 1.0,
+      "starts_failing_all_seeds": 50,
+      "first_20_starts_success": 0.0,
+      "last_30_starts_success": 0.0
+    },
+    "1": {
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success": 0.0,
+      "sd_across_seeds": 0.0,
+      "pooled": [
+        0,
+        150
+      ],
+      "wilson_95": [
+        0.0,
+        0.02497113914571871
+      ],
+      "seed_agreement": 1.0,
+      "agreement_if_independent": 1.0,
+      "starts_failing_all_seeds": 50,
+      "first_20_starts_success": 0.0,
+      "last_30_starts_success": 0.0
+    },
+    "2": {
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success": 0.0,
+      "sd_across_seeds": 0.0,
+      "pooled": [
+        0,
+        150
+      ],
+      "wilson_95": [
+        0.0,
+        0.02497113914571871
+      ],
+      "seed_agreement": 1.0,
+      "agreement_if_independent": 1.0,
+      "starts_failing_all_seeds": 50,
+      "first_20_starts_success": 0.0,
+      "last_30_starts_success": 0.0
+    },
+    "5": {
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success": 0.0,
+      "sd_across_seeds": 0.0,
+      "pooled": [
+        0,
+        150
+      ],
+      "wilson_95": [
+        0.0,
+        0.02497113914571871
+      ],
+      "seed_agreement": 1.0,
+      "agreement_if_independent": 1.0,
+      "starts_failing_all_seeds": 50,
+      "first_20_starts_success": 0.0,
+      "last_30_starts_success": 0.0
+    },
+    "6": {
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success": 0.0,
+      "sd_across_seeds": 0.0,
+      "pooled": [
+        0,
+        150
+      ],
+      "wilson_95": [
+        0.0,
+        0.02497113914571871
+      ],
+      "seed_agreement": 1.0,
+      "agreement_if_independent": 1.0,
+      "starts_failing_all_seeds": 50,
+      "first_20_starts_success": 0.0,
+      "last_30_starts_success": 0.0
+    },
+    "7": {
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_success": 0.0,
+      "sd_across_seeds": 0.0,
+      "pooled": [
+        0,
+        150
+      ],
+      "wilson_95": [
+        0.0,
+        0.02497113914571871
+      ],
+      "seed_agreement": 1.0,
+      "agreement_if_independent": 1.0,
+      "starts_failing_all_seeds": 50,
+      "first_20_starts_success": 0.0,
+      "last_30_starts_success": 0.0
+    }
+  }
+}
