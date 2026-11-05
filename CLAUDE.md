@@ -1,0 +1,92 @@
+# CLAUDE.md — adam-vla-libero (VLA-1)
+
+## Project in one line
+Fine-tune SmolVLA on a small LIBERO task set, then measure whether the policy actually uses language.
+**The deliverable is the language-ablation analysis (`docs/analysis.md`), not the success rate.**
+
+## Scope rules (do not expand without asking)
+- Base model: SmolVLA (`lerobot/smolvla_base`, ~450M params) via LeRobot. No OpenVLA unless explicitly decided.
+- Benchmark: LIBERO, **one suite, 4–6 tasks**. Not all four suites.
+- Compute budget: ~15 GPU-hours total (RunPod). Prefer short runs; stop pods when idle.
+- If tempted to add a suite, model, or method: stop and ask.
+
+## Environment
+- Runs on a **RunPod GPU pod**. Claude Code runs in the VS Code extension over Remote-SSH, **not** in `tmux`, so **start every long job in `tmux`** explicitly; a dropped connection can end the extension session.
+- Keep repo, datasets, checkpoints, and the Python env under **`/workspace`** (persistent volume); anything else may be wiped when the pod stops.
+- `source /workspace/env.sh` activates the venv (`/workspace/venvs/vla`) and sets `MUJOCO_GL=egl`, `PYOPENGL_PLATFORM=egl`, `LIBERO_CONFIG_PATH`.
+- After a pod restart, run `/workspace/restore-home.sh`: it relinks the persisted home paths (including LIBERO assets), reinstalls `libEGL` if missing, and adds `env.sh` to `.bashrc`.
+- LeRobot is at `/workspace/lerobot`, **pinned to tag `v0.6.1`** (`7e241bd`), editable install. Don't move the pin without asking.
+- `/workspace` is a network filesystem: 200 small-file creates took 0.78s vs 0.03s on local disk (one test). If data loading is slow, copy the dataset to local disk at startup.
+- If the native install fights back for >3 hours, switch to the LeRobot Docker image.
+
+## Repo layout
+```
+adam-vla-libero/
+├── README.md              # results + language-ablation table + rollout videos
+├── configs/smolvla_libero_<suite>.yaml
+├── src/
+│   ├── finetune.py        # thin wrapper around lerobot-train
+│   ├── evaluate.py        # thin wrapper around lerobot-eval
+│   └── ablations/
+│       ├── scrambled_instruction.py
+│       └── rephrased_instruction.py
+├── results/
+├── media/                 # before/after rollout videos — do not skip
+└── docs/analysis.md       # the two-pager
+```
+Wrap LeRobot's CLIs; do not reimplement training or evaluation.
+
+## Commands (from LeRobot LIBERO/SmolVLA docs — verify flags against the installed version)
+```bash
+# Install, already done: VIRTUAL_ENV=/workspace/venvs/vla uv pip install -e ".[smolvla,libero]"
+lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=lerobot/libero \
+  --output_dir=/workspace/outputs/<run> --batch_size=64 --steps=<N> --policy.device=cuda --wandb.enable=true
+lerobot-eval --policy.path=<checkpoint> --env.type=libero --env.task=<suite> \
+  --eval.batch_size=1 --eval.n_episodes=<N> --policy.n_action_steps=<k>
+```
+Reference checkpoint for sanity checks: `HuggingFaceVLA/smolvla_libero` (already fine-tuned on LIBERO).
+
+## Evaluation rules
+- **Pin and report** `n_action_steps` (results differ a lot: 1 vs 10 vs 50), episodes per task, and seeds.
+- At least **3 evaluation seeds**; report per-task success rates with spread.
+- Record before/after rollout videos.
+
+- LeRobot's default `n_action_steps` is 50 (`configuration_smolvla.py` L30), so always set it explicitly.
+- LIBERO-Goal episodes cap at 300 steps (`envs/libero.py` L101). Env alone took 0.042 s/step (one env, two cameras at 256px, no policy), so about 12.6s per full-length episode before inference.
+
+## Experiments (spec §2.3)
+The instruction reaches the policy through `env.call("task_description")` (`scripts/lerobot_eval.py` L250, L281), set from `task.language` (`envs/libero.py` L180). `LiberoEnv` has no config field for overriding it; this is the likely hook point for the ablations.
+
+1. **Scrambled / empty instruction** — replace instruction with another Goal task's instruction, and with `""`. Score success on both the original and the instructed task, if both goals can be checked in one episode (not yet verified).
+2. **Rephrased instruction** — same task, unseen wording ("pick up the black bowl" → "grasp the dark bowl").
+3. **Composition** — familiar elements in an unfamiliar combination, if the suite allows.
+Related prior work to cite: LIBERO-Plus (arXiv 2510.13626), LIBERO-PRO — both report VLAs largely ignoring language.
+
+## Verified architecture facts (read from `src/lerobot/policies/smolvla/`, Nov 2026)
+Re-read at `v0.6.1`: LM truncation, layer alternation, adapters, att-mask values, flow matching, config defaults. **Not re-read at the pin:** backbone internals (patch size, pixel shuffle, head layout), image resize, and the normalization/padding details.
+- Backbone `SmolVLM2-500M-Video-Instruct`. Images resized/padded to 512×512.
+- Vision encoder: patch 16 → 1024 patches × 768, 12 blocks; pixel shuffle `scale_factor=4` → **64 tokens/image**; projector → 960.
+- Prefix rows: 64 per camera + instruction (`tokenizer_max_length=48`) + 1 state token, width 960.
+- LM: 32 layers in the checkpoint, **truncated to first 16** (`smolvlm_with_expert.py` L104).
+- Action expert: width 960 × 0.75 = **720**, 16 layers, same head layout as the VLM (15 Q heads, 5 K/V heads, head_dim 64).
+- Layer types (`layer_idx % self_attn_every_n_layers`, default 2; `smolvlm_with_expert.py` L439–443): **even = joint attention** over [prefix; actions] (L220–289); **odd = cross-attention**, actions query the VLM's K/V passed through an expert-owned 320→320 adapter (from L290, adapters created L122–136). While filling the prefix cache, every layer runs self-attention over the prefix.
+- Mask (`common/vla_utils.py::make_att_2d_masks`): images+language bidirectional; state sees prefix; **actions causal among themselves**; VLM rows never see actions → prefix K/V cached across denoising steps.
+- Flow matching: `chunk_size=50`, `num_steps=10` denoising steps, actions/state MEAN_STD normalized, padded to 32 dims (LIBERO uses 7).
+- Default trainable params: `freeze_vision_encoder=True`, `train_expert_only=True` → VLM frozen; expert + state projection train.
+- Time convention: **t=1 is noise, t=0 is actions**. `x_t = t·noise + (1−t)·actions`, target `u_t = noise − actions` (`modeling_smolvla.py` L700–701). Training samples t from Beta(1.5, 1) × 0.999 + 0.001 (L550). Sampling is Euler from t=1 with `dt = −1/num_steps` (`common/flow_matching.py` L96–117).
+- Time embedding: sinusoidal, expanded per action row, concatenated with the action embedding, then passed through an MLP with SiLU (`modeling_smolvla.py` L658–672). Exact frequency range not recorded here.
+
+## Decisions
+- **Suite: LIBERO-Goal** (`libero_goal`), chosen Nov 2026; the spec's config names LIBERO-Spatial. Check in `src/check_goal_suite.py`, output in `results/goal_suite_check/`: all 10 tasks have identical objects, fixtures and init predicates, and 10 distinct goals. First states vary about as much between tasks as within one (~0.05 max abs difference). This is not proof of no leakage: nobody has tried to classify the task from the first frame.
+
+- **Tasks: 0, 1, 2, 5, 6, 7** (drawer, bowl on stove, wine bottle, plate, cream cheese, stove knob), chosen Nov 2026 from a 200-episode screening of the reference checkpoint (`/workspace/outputs/eval-screening`, seed 1000, first 20 initial conditions). Criteria: at least 70% success, then variety of object and action. Task 4 (19/20) was dropped for variety. Screening scores are not reportable.
+- **Baseline design:** `src/run_baseline.sh`: 6 tasks × all 50 initial conditions × seeds 2000/3000/4000, `n_action_steps=10`, `batch_size=10`, 256px. Ablations must use the same settings.
+
+## Open decisions
+- **"LoRA fine-tune" vs default `train_expert_only`**: decide whether LoRA adds anything given the VLM is already frozen.
+- Eval `n_action_steps` value.
+
+## How to work with Adam
+- One step at a time; show tensor shapes and small concrete examples when explaining.
+- Flag anything not verified in code or docs. Don't present inferences as facts.
+- Direct, technically dense; no padding.
