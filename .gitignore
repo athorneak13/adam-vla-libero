@@ -5,3 +5,4 @@ outputs/
 wandb/
 *.mp4.tmp
 .DS_Store
+adam-vla-libero-artifacts/

@@ -87,7 +87,7 @@ Re-read at `v0.6.1`: LM truncation, layer alternation, adapters, att-mask values
 
 ## Results so far (Nov 5 2026; raw per-episode logs in `results/raw/`, all validated against the simulator)
 - Baselines, 900 episodes each: reference 78.1%, LoRA 40k 50.0%, base before fine-tuning 0%.
-- Ablations via `src/ablations/instruction_override.py` (counts in `results/ablation_goal_counts.json`): swapped instruction → original goal 0/900 on both models, swapped-in goal 48% (LoRA) / 94% (reference), close to each goal's own baseline; newline-only (`""` tokenizes to `"\n"`) → 0/900 and 3/900; rephrased (one mild rewording per task) → 16.6% / 35.1%; control → partner goal never met by accident.
+- Ablations via `src/ablations/instruction_override.py` (counts in `results/ablation_goal_counts.json`): swapped instruction → original goal 0/900 on both models, swapped-in goal 48.4% (LoRA, 436/900) / 82.6% (reference, 743/900), close to each goal's own baseline; newline-only (`""` tokenizes to `"\n"`) → 0/900 and 3/900; rephrased (one mild rewording per task) → 16.6% / 35.1%; control → partner goal never met by accident.
 - Rephrased videos (Adam's read): failures are mostly the right goal executed worse (plate: caught on cabinet; stove: near-misses on the knob). Successful rephrased stove runs take a median of 124 steps vs 71.
 - Composition (reference only, sim task 6, 3 seeds × 50; `results/composition/tracked_summary.json`): "cream cheese" + plate/stove/cabinet top. The gripper gets closest to the named destination in each case. The object chosen depends on the destination: cheese lifted in 0/150 (cabinet), 21/150 (plate), 53/150 (stove), bowl lifted in 80, 15 and 12. Requested goal met 2/450.
 
