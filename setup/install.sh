@@ -19,7 +19,8 @@ command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; e
 git -C "$WORKSPACE/lerobot" checkout -q "$LEROBOT_TAG"
 actual=$(git -C "$WORKSPACE/lerobot" rev-parse --short=7 HEAD)
 [ "$actual" = "$LEROBOT_COMMIT" ] || { echo "LeRobot is at $actual, expected $LEROBOT_COMMIT"; exit 1; }
-VIRTUAL_ENV="$WORKSPACE/venvs/vla" uv pip install -q -e "$WORKSPACE/lerobot[smolvla,libero]"
+# peft: the LoRA adapter was saved with peft 0.21.2 (checkpoints/.../adapter_config.json).
+VIRTUAL_ENV="$WORKSPACE/venvs/vla" uv pip install -q -e "$WORKSPACE/lerobot[smolvla,libero,peft]" "peft==0.21.2"
 
 # LIBERO config, written without the interactive prompt (answer N = default paths).
 source "$(dirname "$0")/env.sh"
