@@ -13,8 +13,9 @@ Fine-tune SmolVLA on a small LIBERO task set, then measure whether the policy ac
 ## Environment
 - Runs on a **RunPod GPU pod**. Claude Code runs in the VS Code extension over Remote-SSH, **not** in `tmux`, so **start every long job in `tmux`** explicitly; a dropped connection can end the extension session.
 - Keep repo, datasets, checkpoints, and the Python env under **`/workspace`** (persistent volume); anything else may be wiped when the pod stops.
-- `source /workspace/env.sh` activates the venv (`/workspace/venvs/vla`) and sets `MUJOCO_GL=egl`, `PYOPENGL_PLATFORM=egl`, `LIBERO_CONFIG_PATH`.
-- After a pod restart, run `/workspace/restore-home.sh`: it relinks the persisted home paths (including LIBERO assets), reinstalls `libEGL` if missing, and adds `env.sh` to `.bashrc`.
+- Fresh pod: `bash setup/install.sh` (apt EGL libs, uv venv at `/workspace/venvs/vla`, LeRobot pinned and hash-checked, `peft==0.21.2`, LIBERO config written to `/workspace/.libero` without its interactive prompt, LIBERO assets to `~/.cache/libero/assets`). Then `source setup/env.sh` before every run. Verified end to end on a fresh H100 pod, Nov 25 2026: install, `src/evaluate.sh lora` (smoke) and `src/run_lora.sh` (20 steps) all passed.
+- Gotchas found in that check: LeRobot's `[smolvla,libero]` extras don't include `peft` (the LoRA adapter won't load without it); `WANDB_MODE=offline` doesn't override `--wandb.enable=true`, pass `--wandb.enable=false`; on a network `/workspace` each run spends ~6 min importing and the first training step took 49 min (dataset download), and eval ran ~10x slower per step than on the original pods (cause not verified; `OMP_NUM_THREADS` not set is a suspect).
+- The old `/workspace/env.sh` and `restore-home.sh` were lost with the first pod and are replaced by `setup/`.
 - LeRobot is at `/workspace/lerobot`, **pinned to tag `v0.6.1`** (`7e241bd`), editable install. Don't move the pin without asking.
 - `/workspace` is a network filesystem: 200 small-file creates took 0.78s vs 0.03s on local disk (one test). If data loading is slow, copy the dataset to local disk at startup.
 - If the native install fights back for >3 hours, switch to the LeRobot Docker image.
@@ -38,7 +39,7 @@ Wrap LeRobot's CLIs; do not reimplement training or evaluation.
 
 ## Commands (from LeRobot LIBERO/SmolVLA docs — verify flags against the installed version)
 ```bash
-# Install, already done: VIRTUAL_ENV=/workspace/venvs/vla uv pip install -e ".[smolvla,libero]"
+# Install: bash setup/install.sh   (see Environment)
 lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=lerobot/libero \
   --output_dir=/workspace/outputs/<run> --batch_size=64 --steps=<N> --policy.device=cuda --wandb.enable=true
 lerobot-eval --policy.path=<checkpoint> --env.type=libero --env.task=<suite> \

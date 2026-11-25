@@ -68,10 +68,11 @@ bash setup/install.sh
 source setup/env.sh
 ```
 
-Fine-tune (the reported model is 40000 steps; logs to Weights & Biases, so run `wandb login` first or set `WANDB_MODE=offline`):
+Fine-tune (the reported model is 40000 steps). It logs to Weights & Biases, so run `wandb login` first, or turn logging off:
 
 ```bash
 src/run_lora.sh 40000 /workspace/outputs/lora
+src/run_lora.sh 40000 /workspace/outputs/lora --wandb.enable=false   # without W&B
 ```
 
 Evaluate with the reported settings (`lora`, `reference` or `base`):
@@ -79,6 +80,14 @@ Evaluate with the reported settings (`lora`, `reference` or `base`):
 ```bash
 src/evaluate.sh lora /workspace/outputs/eval-lora
 ```
+
+Any extra arguments go straight to `lerobot-eval` and override the defaults. A quick check, 2 episodes per seed on one task:
+
+```bash
+src/evaluate.sh lora /workspace/outputs/smoke "--env.task_ids=[7]" --eval.n_episodes=2 --eval.batch_size=2
+```
+
+On RunPod, `/workspace` is a network filesystem, so the first Python start of each run can take several minutes while it reads the venv.
 
 Run the language ablations on both models:
 
