@@ -6,7 +6,7 @@ set -uo pipefail
 TRAIN="${1:?train output dir}"
 ROOT="${2:?check output root}"
 DONE="${3:?file that appears when training ends}"
-source /workspace/env.sh
+source /workspace/adam-vla-libero/setup/env.sh
 cd /workspace/adam-vla-libero
 TABLE=results/lora_checks.tsv
 mkdir -p "$ROOT" results

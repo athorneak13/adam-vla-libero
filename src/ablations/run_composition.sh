@@ -7,12 +7,12 @@ SEEDS="${1:?usage: run_composition.sh \"<seeds>\" \"<models>\" <out_root> [jobs_
 MODELS="${2:?models}"
 export ROOT="${3:?out_root}"
 PARALLEL="${4:-3}"
-source /workspace/env.sh
+source /workspace/adam-vla-libero/setup/env.sh
 # The pod's CPU quota is 27 cores but libraries see 256 and spawn a thread per core, which gets the jobs throttled.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 cd /workspace/adam-vla-libero
 export LOGS="/workspace/logs/$(basename "$ROOT")"
-export LORA=/workspace/outputs/lora-goal10-40k/checkpoints/040000/pretrained_model
+export LORA=/workspace/adam-vla-libero/checkpoints/lora-goal10-40k-step40000
 export REFERENCE=HuggingFaceVLA/smolvla_libero
 mkdir -p "$ROOT" "$LOGS"
 rm -f "$LOGS/FAILED"

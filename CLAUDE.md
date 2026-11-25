@@ -60,7 +60,7 @@ The instruction reaches the policy through `env.call("task_description")` (`scri
 1. **Scrambled / empty instruction** — replace instruction with another Goal task's instruction, and with `""`. Score success on both the original and the instructed task, if both goals can be checked in one episode (not yet verified).
 2. **Rephrased instruction** — same task, unseen wording ("pick up the black bowl" → "grasp the dark bowl").
 3. **Composition** — familiar elements in an unfamiliar combination, if the suite allows.
-Related prior work to cite: LIBERO-Plus (arXiv 2510.13626), LIBERO-PRO — both report VLAs largely ignoring language.
+Related prior work: LIBERO-Plus (arXiv 2510.13626), LIBERO-PRO. **Not cited in `docs/analysis.md`**: Adam's rule is to mention them only after reading the papers to verify any claim about them (Nov 24 2026).
 
 ## Verified architecture facts (read from `src/lerobot/policies/smolvla/`, Nov 2026)
 Re-read at `v0.6.1`: LM truncation, layer alternation, adapters, att-mask values, flow matching, config defaults. **Not re-read at the pin:** backbone internals (patch size, pixel shuffle, head layout), image resize, and the normalization/padding details.
@@ -92,7 +92,7 @@ Re-read at `v0.6.1`: LM truncation, layer alternation, adapters, att-mask values
 - Composition (reference only, sim task 6, 3 seeds × 50; `results/composition/tracked_summary.json`): "cream cheese" + plate/stove/cabinet top. The gripper gets closest to the named destination in each case. The object chosen depends on the destination: cheese lifted in 0/150 (cabinet), 21/150 (plate), 53/150 (stove), bowl lifted in 80, 15 and 12. Requested goal met 2/450.
 
 ## Open decisions
-- Whether to add more wordings per rephrased task (separates wording from task effects; needs GPU).
+- None. Decided Nov 24 2026: no more pod experiments; more wordings per rephrased task is listed in `docs/analysis.md` as a next step only.
 
 ## How to work with Adam
 - One step at a time; show tensor shapes and small concrete examples when explaining.

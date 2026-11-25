@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Pass-through check and a small swap on both models. Same eval settings as src/run_baseline.sh, seed 2000.
 set -uo pipefail
-source /workspace/env.sh
+source /workspace/adam-vla-libero/setup/env.sh
 cd /workspace/adam-vla-libero
-LORA=/workspace/outputs/lora-goal10-40k/checkpoints/040000/pretrained_model
+LORA=/workspace/adam-vla-libero/checkpoints/lora-goal10-40k-step40000
 REF=HuggingFaceVLA/smolvla_libero
 RENAME='--rename_map={"observation.images.image":"observation.images.camera1","observation.images.image2":"observation.images.camera2"}'
 

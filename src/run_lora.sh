@@ -6,7 +6,7 @@ set -uo pipefail
 STEPS="${1:?steps}"
 OUT="${2:?output dir}"
 shift 2
-source /workspace/env.sh
+source /workspace/adam-vla-libero/setup/env.sh
 cd /workspace/adam-vla-libero
 
 CONFIG=configs/goal_10task_episodes.json

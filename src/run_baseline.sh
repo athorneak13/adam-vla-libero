@@ -6,7 +6,7 @@ set -uo pipefail
 POLICY="${1:?policy path}"
 OUT="${2:?output root}"
 shift 2
-source /workspace/env.sh
+source /workspace/adam-vla-libero/setup/env.sh
 cd /workspace/adam-vla-libero
 
 for SEED in 2000 3000 4000; do

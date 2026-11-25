@@ -2,7 +2,7 @@
 
 ## Question
 
-SmolVLA takes camera images and a text instruction and outputs arm actions. LIBERO-Plus (arXiv 2510.13626) and LIBERO-PRO both report that VLAs largely ignore language. I wanted to look at a setting where a policy can't ignore it, and ask what it does with the instruction: does it understand the words, or does it treat each sentence it was trained on as a label for one behavior?
+SmolVLA takes camera images and a text instruction and outputs arm actions. I wanted to look at a setting where a policy can't ignore the instruction, and ask what it does with it: does it understand the words, or does it treat each sentence it was trained on as a label for one behavior?
 
 LIBERO-Goal is that setting. All 10 Goal tasks start from the same scene: same objects, same fixtures, same initial predicates (`results/goal_suite_check/report.json`). Only the goal differs, so the scene alone can't tell the model which task to do, and any policy that succeeds has to get the task from the instruction. The experiments then test how it does that. Swapping in another task's instruction checks that the instruction picks the task. Removing the instruction shows what the policy does by default. Rewording an instruction, or combining familiar words in a new way, checks whether it understands the words or only recognizes the exact training sentences. For "turn on the stove" (the one task file I read), the 50 starting states vary the arm's joint angles by up to about 0.11 rad and shift four objects (bowl, cream cheese, wine bottle, plate) by a few centimetres.
 
@@ -42,9 +42,15 @@ Instructions were replaced with `src/ablations/instruction_override.py`, which a
 
 Each model ran on the six tasks with their real instructions. Base is SmolVLA before any LIBERO training. LoRA is my fine-tune. The reference is `HuggingFaceVLA/smolvla_libero`, a SmolVLA that Hugging Face fine-tuned on LIBERO and published; I didn't train it. I use it as a stronger comparison, and as a check that effects showing up in both fine-tuned models aren't specific to my checkpoint.
 
-| | base | LoRA | reference |
+| task | base | LoRA | reference |
 |---|---|---|---|
-| success | 0/900 | 450/900 = 50.0% (±0.9) | 703/900 = 78.1% (±2.8) |
+| 0: open the middle drawer of the cabinet | 0.0% | 21.3% ±10.3 | 57.3% ±4.6 |
+| 1: put the bowl on the stove | 0.0% | 73.3% ±2.3 | 89.3% ±2.3 |
+| 2: put the wine bottle on top of the cabinet | 0.0% | 74.0% ±6.9 | 82.7% ±6.4 |
+| 5: push the plate to the front of the stove | 0.0% | 29.3% ±3.1 | 74.0% ±10.0 |
+| 6: put the cream cheese in the bowl | 0.0% | 15.3% ±5.0 | 66.7% ±1.2 |
+| 7: turn on the stove | 0.0% | 86.7% ±3.1 | 98.7% ±1.2 |
+| all six | 0/900 | 450/900 = 50.0% ±0.9 | 703/900 = 78.1% ±2.8 |
 
 The base row is a sanity floor, not a measurement of what SmolVLA knows. It's `smolvla_base` after one training step on `lerobot/libero` (batch 4), which attached LIBERO's normalization stats. Without that, the base model has only SO-100 stats and its actions aren't normalized for LIBERO at all.
 
@@ -108,12 +114,15 @@ In training, cream cheese only appears in "put the cream cheese in the bowl". I 
 
 ## What I'd conclude
 
-On LIBERO-Goal, both models use the instruction: it decides which task they attempt (0/900 original goals under a swap), and without it they do almost nothing. But they lean heavily on the exact trained sentences. One mild rewording cuts success by more than half, and new combinations of familiar words almost never succeed. The destination word steers the arm, while the object word is sometimes overridden by the object that went with that destination in training.
+Mostly recognition, with some understanding. The exact training sentences work well, a close rewording usually gets the right task attempted but less often completed, and new combinations of familiar words almost never succeed.
 
-This differs from LIBERO-Plus and LIBERO-PRO mostly because of the suite. In Goal, language is the only way to tell tasks apart, so a policy that succeeds at all has to use it. I haven't tested whether the same models ignore language on suites where the scene gives the task away.
+In more detail: both models use the instruction to decide which task to attempt (0/900 original goals under a swap), and without it they do almost nothing. One mild rewording cuts success by more than half (78.1% → 35.1% for the reference, 50.0% → 16.6% for LoRA). In the composition test, the destination word steers the arm, while the object word is sometimes overridden by the object that went with that destination in training.
+
+These results come from LIBERO-Goal, where the instruction is the only way to tell tasks apart. I haven't tested how the same models handle language on suites where the scene gives the task away.
 
 ## Limits
 
+- Scope: one suite (LIBERO-Goal), six evaluated tasks, LoRA on a 450M-parameter model. This is a demonstration of driving the stack end to end, not a foundation-model result.
 - One rewording per task, and the composition test covers one object (cream cheese) on the reference model only.
 - Same seed, different hardware, different episodes. Re-recording the clips on a different GPU gave per-episode outcomes that differed from the original runs (reference task 5, starts 0–9: 9/10 vs 4/10; `media/INDEX.md`). Seeds fix the starting states, not the outcomes across machines.
 - "Task done" means the goal check was true at any step, the same rule LIBERO uses to end an episode.
